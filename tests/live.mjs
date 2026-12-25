@@ -18,6 +18,7 @@ await Promise.all(Array.from({length:5},async()=>{
  }
 }))
 console.log('HTTP checked',entries.length,failed)
+assert.deepEqual(failed,[])
 const b=await chromium.launch({channel:'chrome'})
 try{
 const p=await b.newPage({viewport:{width:390,height:844}})

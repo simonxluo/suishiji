@@ -1,0 +1,20 @@
+# Include inside the HTTPS server block. Pages serves the entire project.
+location = /suishiji {
+    rewrite ^ /suishiji/ last;
+}
+
+location ^~ /suishiji/ {
+    if ($host != simonluo.site) { return 404; }
+    if ($uri !~ "^/suishiji/[a-zA-Z0-9_./-]*$") { return 404; }
+
+    # Only forward game selections and asset versions to the other origin.
+    set $suishiji_query "";
+    if ($args ~ "^(shaft|tip|method|v)=[a-zA-Z0-9_-]+(&(shaft|tip|method|v)=[a-zA-Z0-9_-]+)*$") {
+        set $suishiji_query ?$args;
+    }
+    access_log off;
+    add_header Cache-Control "public, max-age=3600";
+    add_header Referrer-Policy no-referrer always;
+    add_header X-Content-Type-Options nosniff always;
+    return 302 https://simonxluo.github.io$uri$suishiji_query;
+}

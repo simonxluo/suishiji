@@ -11,6 +11,7 @@
     "test": "npm run check && node tools/test.mjs",
     "archive": "node archive/源码/build.mjs && node archive/源码/atlas.mjs",
     "test:archive": "npm run archive && node tools/test.mjs archive",
+    "test:entry": "node tests/entry.mjs",
     "test:live": "node -e \"require('node:fs').mkdirSync('test-results',{recursive:true})\" && node tests/live.mjs && node tests/online.mjs && node tests/reels.mjs",
     "offline": "npm run check && python3 tools/offline.py"
   },

@@ -71,4 +71,12 @@ npm run offline
 
 修改 public 后运行 npm run manifest，检查清单差异，再构建并测试。新增文件类型或调整素材数量时，同时更新 build.cjs 的允许列表和计数。npm run test:archive 会重建两份早期 HTML。npm run test:live 仅用于检查已上线的网站。
 
-部署时只发布 dist/。仓库保留早期美术资料和分镜，测试结果写在 test-results/，离线包写在 output/。生产凭据、审批和运维记录不在仓库内。推送到 main 后会自动更新 GitHub Pages。[原站](https://simonluo.site/suishiji/) 独立部署。
+部署时只发布 dist/。仓库保留早期美术资料和分镜，测试结果写在 test-results/，离线包写在 output/。生产凭据、审批和运维记录不在仓库内。
+
+## 发布与旧链接
+
+推送到 main 后，GitHub Actions 校验清单，将 dist/ 发布到 [GitHub Pages](https://simonxluo.github.io/suishiji/)。网页、试玩、图片、音乐和 CG 都从这里加载。更新内容只需发布一次。
+
+[原站入口](https://simonluo.site/suishiji/) 通过 [Nginx 规则](deploy/suishiji.nginx) 返回 302，浏览器地址随之切换。已有的章节、人物锚点和配装链接继续可用。入口只传递游戏选项和资源版本号，跳转可缓存一小时。直接分享 Pages 链接可以省去首次跳转。
+
+发布后用 `npm run test:entry` 检查入口、浏览器资源来源和试玩，用 `npm run test:live` 核验 Pages 上的文件与播放效果。
