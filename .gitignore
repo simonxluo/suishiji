@@ -1,0 +1,16 @@
+node_modules/
+dist/
+test-results/
+output/
+.checked-*/
+__pycache__/
+*.pyc
+*.log
+*.zip
+*.tar*
+.env*
+.DS_Store
+.venv/
+*.pem
+*.key
+*private*.json

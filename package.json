@@ -1,0 +1,18 @@
+{
+  "name": "suishiji",
+  "private": true,
+  "description": "岁时纪 · 云泽记岁录与石梁渡",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "start": "python3 -m http.server 8016 --bind 127.0.0.1 --directory public",
+    "check": "node build.cjs --check",
+    "build": "node build.cjs",
+    "manifest": "node tools/manifest.mjs",
+    "test": "npm run check && node tools/test.mjs",
+    "archive": "node archive/源码/build.mjs && node archive/源码/atlas.mjs",
+    "test:archive": "npm run archive && node tools/test.mjs archive",
+    "test:live": "node -e \"require('node:fs').mkdirSync('test-results',{recursive:true})\" && node tests/live.mjs && node tests/online.mjs && node tests/reels.mjs",
+    "offline": "npm run check && python3 tools/offline.py"
+  },
+  "devDependencies": {"marked":"18.4.4","playwright-core":"1.66.1"}
+}
