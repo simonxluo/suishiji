@@ -12,7 +12,7 @@ async function run(name,...args){
 if(process.argv[2]==='archive'){
  for(const name of ['guyu','testAtlas','checkDebt'])await run(name)
 }else{
- for(const name of ['site','verify-bios','check','snap'])await run(name)
+ for(const name of ['site','verify-bios','check','snap','chapters','trade'])await run(name)
  const socket=createServer().listen(0,'127.0.0.1')
  await once(socket,'listening')
  const port=socket.address().port

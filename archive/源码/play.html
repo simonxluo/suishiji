@@ -88,7 +88,7 @@ body.play:has(#dragon:not([hidden])) main{padding-top:calc(max(30svh,165px) + 66
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<div id="land"><img id="dragon" src="data:image/png;base64,DRAGONART" alt="梁上的玄夷一角折断，眠在一捧稻穗旁。" hidden><img id="friends" src="data:image/png;base64,FRIENDART" alt="左起为采药人阿荠、记岁学徒沈时砚与铁匠之子阿石。" hidden><img id="view" alt="谷雨初晴，沈时砚背着竹篓停在石桥上。青黑小龙伏在他手边打盹，水轮旁的木廊亮着灯，梯田里的新秧映着天光。" src="data:image/png;base64,KEYART"></div>
+<div id="land"><img id="dragon" src="data:image/png;base64,DRAGONART" alt="梁上的玄夷一角折断，眠在一捧稻穗旁。" hidden><img id="friends" src="data:image/png;base64,FRIENDART" alt="左起为采药人阿荠、记岁学徒与铁匠之子阿石。" hidden><img id="view" alt="谷雨初晴，你背着竹篓停在石桥上。青黑小龙伏在他手边打盹，水轮旁的木廊亮着灯，梯田里的新秧映着天光。" src="data:image/png;base64,KEYART"></div>
 <header><span><svg id="sun" viewBox="-24 -24 48 48" aria-hidden="true" stroke="#ffdfa6" fill="none"><circle r="15"/><path d="M-14 5Q-9 1 -5 4T3 4T13 4M-12 9Q-7 6 -3 9T5 9T11 9M-7 2A7 7 0 0 1 7 2"/></svg>云泽村</span><div><button id="log" hidden>翻账簿</button><button id="audio">声音 · 关</button></div></header>
 <main id="page"></main>
 <dialog id="book" aria-label="云泽村账簿"><section id="entries"></section><form method="dialog"><button class="opt main">合上账簿</button></form></dialog>
@@ -112,7 +112,7 @@ const due=()=>4300+209-(s.extra?380:200);
 const fmt=n=>n.toLocaleString('en-US');
 function totals(){return row('旧债','4,300 时')+row('谷雨利息 · 4.86%','＋209 时')+row('村税与记岁','−20 时')+row('物产折抵 · '+(s.extra?20:15)+' 份','−'+(s.extra?240:180)+' 时')+row('岁珠折抵 · '+(s.extra?10:0)+' 颗','−'+(s.extra?120:0)+' 时')+row('转入立夏',fmt(due())+' 时')}
 $('log').onclick=()=>{
-$('entries').innerHTML='<div class="eyebrow">记岁人 · 沈时砚</div><h2>谷雨账簿</h2>'+(s.at==='end'?totals():row('旧债','4,300 时')+row('待计息 · 4.86%','209 时'))+row('同行',esc(s.who||'尚未动身'))+row('引水',esc(s.method||'未开闸'))+row('代价',esc(s.cost||'无'))+(s.clue?row('官历缺页','惊蛰'):'')+'<hr><p class="note">二十四气里，惊蛰、小满、白露、大雪已从官历上消失。眼下只能向谷雨龙秧姑借时。</p><p class="note">'+(saveOK?'进度自动保存在当前浏览器。':'本机未允许存档，请在本页继续。')+'</p>';$('book').showModal()};
+$('entries').innerHTML='<div class="eyebrow">云泽村 · 记岁人</div><h2>谷雨账簿</h2>'+(s.at==='end'?totals():row('旧债','4,300 时')+row('待计息 · 4.86%','209 时'))+row('同行',esc(s.who||'尚未动身'))+row('引水',esc(s.method||'未开闸'))+row('代价',esc(s.cost||'无'))+(s.clue?row('官历缺页','惊蛰'):'')+'<hr><p class="note">二十四气里，惊蛰、小满、白露、大雪已从官历上消失。眼下只能向谷雨龙秧姑借时。</p><p class="note">'+(saveOK?'进度自动保存在当前浏览器。':'本机未允许存档，请在本页继续。')+'</p>';$('book').showModal()};
 function showArt(at){let pick=at==='ally'?'friends':['listen','dream'].includes(at)?'dragon':'view';for(let a of ['view','friends','dragon'])$(a).hidden=pick!==a}
 function home(){showArt('home');let old=load();document.body.className='';$('log').hidden=true;$('page').innerHTML='<section class="start"><div class="eyebrow">序章　少了一响</div><h1>岁时纪<span class="seal">谷雨</span></h1><p>村里欠了四千三百时。<br>今早，连水碓都少响了一声。</p><div class="launch"><button class="gold" id="start">'+(old?(old.at==='end'?'查看结账':'接着记岁'):'入村')+'　→</button>'+(old?'<button class="ghost" id="new">重走谷雨</button>':'')+'</div></section>';
 $('start').onclick=()=>{s=old||fresh();save();render()};if(old)$('new').onclick=()=>{if(old.at==='end'||confirm('重走谷雨会替换当前进度，确定重走吗？'))begin()};window.scrollTo(0,0)}
@@ -135,14 +135,14 @@ function gate(){
  return [s.who==='阿石'?'主闸':'侧闸','顺水提闸',text('点一下，选中的闸板和右边相邻的一块各升一格。超过 2 回到 0。三闸都要对齐水痕。')+'<div class="wheels">'+controls+'</div><div aria-live="polite" class="note">'+(done?'水线齐了。可以放水了。':s.turns>=4?'先调上游，齐了就别再碰它。再调中游，最后调下游。':'旧水痕从上到下　'+target.join('　·　'))+'</div>',(done?opt('放水，赶回碓房',go('dream',{method:'手动提闸'}),'保留全部借时',true):'')+opt('重新落闸',go('gate',{gear:[0,0,0],turns:0}))+opt('回到田埂',go('field'))]
 }
 const pages={
-mill:()=>['水碓房','咚。咚。',text('玄夷从桥栏爬进沈时砚的背篓。时砚刚进碓房，水碓就停了。阿荠托着半捧谷，等了半天，没等来第三响。','“玄夷，挪挪屁股。”','青黑小龙从时砚背篓里探出头。','“上回也赖我。”','它顺梁爬上谷仓。水轮还是转不动。'),opt('解下墨斗，到渠边看看',go('measure'), '第一单 · 让水碓重新响起来',true)],
-measure:()=>['石渠','两道水痕',text('时砚挽起左袖，露出一截青鳞。闸边石壁上，一道苔痕在高处，一道湿痕贴着水面。老木桩上的墨钉，比今天的水面高出一掌。','要量出水碓转得动时的水位，墨线该弹在哪儿？')+(s.mark?'<hr><p class="bead">墨线刚绷紧就浸进了水里。这里量得到今早的水位，找不回从前的。</p>':''),opt('对准上面那道苔痕',go('ally'))+opt('沿着今天的水面拉线',go('measure',{mark:true}))],
-ally:()=>['分水口','一根墨线',text('墨线正好穿过旧钉孔。沈时砚拓下水痕，纸背竟透出半个“虫”字。','上游倒了一畦秧，堵住了引水沟。一个人得留下来看着水轮。','“时砚，你带谁走？”'),opt('阿荠，带我走田埂',go('field',{who:'阿荠'}),'她熟悉侧闸，沿路留红绳')+opt('阿石，来搭把手',go('field',{who:'阿石'}),'他认得主闸的榫头，能补旧桥')],
-field:()=>['田塍','倒伏的秧',text(s.who==='阿荠'?'阿荠把红布条系在竹枝上。水漫过田埂，布尾贴住了水。侧闸就藏在叶子底下。':'阿石弯腰用肩抵着主闸。“摸到了，三块板，底下全是秧根。你来调，我托着。”','时砚左臂的岁纹热了起来。今天是谷雨，村契上还有一次向秧姑借时的机会。'),opt('照着水痕，自己开闸',go('gate'),'试着调齐三块闸板')+opt('翻开村契 · 扶苗',go('contract'),'预览代价，再决定借不借')],
+mill:()=>['水碓房','咚。咚。',text('玄夷从桥栏爬进你的背篓。你刚进碓房，水碓就停了。阿荠托着半捧谷，等了半天，没等来第三响。','“玄夷，挪挪屁股。”','青黑小龙从你的背篓里探出头。','“上回也赖我。”','它顺梁爬上谷仓。水轮还是转不动。'),opt('解下墨斗，到渠边看看',go('measure'), '第一单 · 让水碓重新响起来',true)],
+measure:()=>['石渠','两道水痕',text('你挽起左袖，露出一截青鳞。闸边石壁上，一道苔痕在高处，一道湿痕贴着水面。老木桩上的墨钉，比今天的水面高出一掌。','要量出水碓转得动时的水位，墨线该弹在哪儿？')+(s.mark?'<hr><p class="bead">墨线刚绷紧就浸进了水里。这里量得到今早的水位，找不回从前的。</p>':''),opt('对准上面那道苔痕',go('ally'))+opt('沿着今天的水面拉线',go('measure',{mark:true}))],
+ally:()=>['分水口','一根墨线',text('墨线正好穿过旧钉孔。你拓下水痕，纸背竟透出半个“虫”字。','上游倒了一畦秧，堵住了引水沟。一个人得留下来看着水轮。','“你带谁走？”'),opt('阿荠，带我走田埂',go('field',{who:'阿荠'}),'她熟悉侧闸，沿路留红绳')+opt('阿石，来搭把手',go('field',{who:'阿石'}),'他认得主闸的榫头，能补旧桥')],
+field:()=>['田塍','倒伏的秧',text(s.who==='阿荠'?'阿荠把红布条系在竹枝上。水漫过田埂，布尾贴住了水。侧闸就藏在叶子底下。':'阿石弯腰用肩抵着主闸。“摸到了，三块板，底下全是秧根。你来调，我托着。”','你左臂的岁纹热了起来。今天是谷雨，村契上还有一次向秧姑借时的机会。'),opt('照着水痕，自己开闸',go('gate'),'试着调齐三块闸板')+opt('翻开村契 · 扶苗',go('contract'),'预览代价，再决定借不借')],
 gate,
 contract:()=>['谷雨村契','向秧姑借时',text('让这一畦秧先长一夜，自己挺起来。耗 10 点借时，另抵一样东西。落印后就不能换了。'),opt('抵寿命',go('dream',{method:'扶苗',cost:'寿命'}),'本场气血上限降至 90，记岁后恢复')+opt('抵记忆',go('dream',{method:'扶苗',cost:'记忆'}),'返程失去路标提示，得自己认路')+opt('抵技艺',go('dream',{method:'扶苗',cost:'技艺'}),'手指失准，第二单需重新校线')+opt('合上村契，暂时不借',go('field'))],
 dream:()=>['谷仓','第三响',text(s.method==='扶苗'?'秧尖一根根抬起，露出一排光脚印。水重新冲进了木槽。':'阿荠把谷倒进碓臼。水轮饱饱地转了一圈。','咚。咚。咚。','第三下还没落，玄夷的尾巴先敲了一下梁。断角边沾着一片谷壳。','第一单办妥了。你听见它在说梦话。'),opt('把耳朵贴在梁上',go('listen'),'听梦 · 这次别叫醒它',true)+opt('先去找催债官',go('paper'),'从官历里找线索')],
-listen:()=>['梁下','门闩',text('“惊蛰了，门闩摘了没有？”','玄夷蜷得更紧了。阿婆说，很早以前，村里人怕春雷把门震死，家家都先卸门闩。','时砚活了十九年，一声春雷都没听过。'),opt('把梦话写在拓片背面',go('paper',{found:true}),'记下了「惊蛰」',true)],
+listen:()=>['梁下','门闩',text('“惊蛰了，门闩摘了没有？”','玄夷蜷得更紧了。阿婆说，很早以前，村里人怕春雷把门震死，家家都先卸门闩。','你长这么大，一声春雷都没听过。'),opt('把梦话写在拓片背面',go('paper',{found:true}),'记下了「惊蛰」',true)],
 paper:()=>['社树下','官历少了一页',text('催债官温九在树下摊开官历。“你自己看，雨水过完就是春分，哪有你说的那一天？”',s.found?'“有。玄夷刚念过。”':'顾青简递来一本旧历。雨水与春分之间，夹着一只刚蜕壳的虫。纸上还剩个“惊”字。')+'<hr><p>雨水　／　<span class="bead">□ □</span>　／　春分</p>'+(s.bad?'<p class="note">那一页还在后头。再看拓片上那个“虫”字。</p>':''),['清明','惊蛰','谷雨'].map(n=>opt(n,n==='惊蛰'?go('choice',{clue:true}):go('paper',{bad:true}))).join('')],
 choice:()=>['落日前','还有一趟脚程',text('温九捏着那张拓片，半天没盖印。“这页我没见过。你倒是把它收好。”',s.who==='阿荠'?'晒场的药筛还没收。阿荠在田埂上朝你招手。':'桥上的旧板翘起来了。阿石拎着锤子等你。','玄夷一直攥着你的衣角。它想让你坐一会儿。'),opt(s.who==='阿荠'?'去帮阿荠收药':'去帮阿石补桥',go(s.cost==='记忆'?'lost':s.cost==='技艺'?'line':'work'),'第二单 · 村债多抵 180 时')+opt('陪玄夷坐到天黑',go('quiet'),'留一段旧事 · 这次少抵 180 时')],
 lost:()=>['岔路','纸上空了',text('借时拿走了路上的记号。你记得同伴的名字，却想不起刚才从哪儿来。',s.who==='阿荠'?'左手边的竹枝上，一条红布还在滴水。右边传来锤声。':'左手边的竹枝上有红布。右边传来凿榫的声音。')+(s.detour?'<p class="note">兜了一圈，又回到原地。换条路试试。</p>':''),opt('沿红布走',go(s.who==='阿荠'?'work':'lost',{detour:true}))+opt('循着锤声走',go(s.who==='阿石'?'work':'lost',{detour:true}))],

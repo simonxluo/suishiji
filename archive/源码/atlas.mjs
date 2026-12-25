@@ -34,11 +34,11 @@ figure{max-width:1100px;margin:10px auto 24px}figure img{width:100%;display:bloc
 <header id="top"><img src="${data('谷雨')}" alt="谷雨初晴，云泽村"><div><b>岁时纪</b><span>云泽村记岁簿　·　谷雨</span></div></header>
 <nav><a href="#sky">二十四气</a><a href="#try">排村务</a><a href="#group">图卷</a>${blocks.map(([id,n])=>'<a href="#'+id+'">'+n+'</a>').join('')}</nav>
 <section id="sky"><aside>壹　／　缺了四页的官历</aside><h1>雨水过完就春分了？</h1>
-<p>云泽村的孩子没听过春雷。记岁学徒沈时砚在谷仓里，听见一条睡着的老龙问，惊蛰了，门闩摘了没有？</p>
+<p>云泽村的孩子没听过春雷。记岁学徒在谷仓里，听见一条睡着的老龙问，惊蛰了，门闩摘了没有？</p>
 <p>二十四条岁龙各驮一个节气。龙睡，日子就走得慢。龙陨，整页节气从历上消失。村里欠了 4,300 时，守着一颗没人敢拿去抵债的龙卵。选一页历，看看这一天谁醒着，谁还没回来。</p>
 <div id="terms"></div><div id="rule" aria-live="polite"></div>
 <h2>这一次能玩到哪里</h2><p>试玩到谷雨结账，包含识水痕、选同行、提闸或借时、听梦、补历和两种还债结果。记忆与技艺的代价会改变第二单的操作，抵寿暂时只显示气血变化。战斗、跨季成长和结局留在设计稿里。</p>
-<p>遇到版本冲突时，序章采用人物稿的十九岁设定和数值校核表。三份原稿保留当时的数字与设想，供查阅。下文包含后续剧情。</p></section>
+<p>序章的账目以数值校核表为准。三份原稿保留当时的数字与设想，供查阅。下文包含后续剧情。</p></section>
 <section id="try">
 <aside>贰　／　试算一年的村债</aside>
 <h1>陪玄夷坐一会儿，来年还得清吗？</h1>
@@ -51,7 +51,7 @@ figure{max-width:1100px;margin:10px auto 24px}figure img{width:100%;display:bloc
 <div id="jobs"></div>
 <p style="font:15px/1.75 system-ui">点击节气切换一单或两单。上面的柱子按顺序表示每次结账后剩下的债，首柱为谷雨。结清后不再派工。试算沿用下方的<a href="#math">数值校核</a>，不改动试玩存档。</p>
 </section>
-${figure('同行','group','阿荠、沈时砚和阿石　／　同行只选一人')}
+${figure('同行','group','阿荠、记岁人和阿石　／　同行只选一人')}
 ${figure('玄夷','sleep','玄夷　／　第三响之前，尾尖先敲了一下梁')}
 ${figure('账簿','village','顾青简、阿婆和温九　／　谁来记，谁来还，谁来收')}
 ${figure('异途','roads','裴无咎、金算盘、白霜和韩铁衣　／　四种看待时债的方式')}

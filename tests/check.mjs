@@ -26,6 +26,19 @@ try{
  }
  const cd=await p.context().newCDPSession(p),fingers={}
  const hold=async(k,n)=>{await key(k,true);await tick(n);await key(k,false);await tick(1)}
+ const batter=async()=>{
+  await key('j',true)
+  let seen=false
+  for(let n=0;n<45;n++){
+   await tick(10)
+   const h=await hud()
+   if(h[3].includes('回抽'))seen=true
+   if(h[2]===0)break
+   if(n===26&&h[0]<=66){await key('j',false);await hold('d',17);await key('j',true)}
+  }
+  await key('j',false);await tick(1)
+  assert(seen,'second chain was never telegraphed')
+ }
  await tick(1)
  await click('#go');await tick(2)
  if(!touch){
@@ -36,14 +49,14 @@ try{
  }
  if(touch){await hold('a',39);await hold('e',3);console.log('tie',await hud());assert.match((await hud())[3],/渡船已稳|架势/);await hold('d',90)}
  else await hold('d',58)
- await hold('e',2);await hold('j',229);console.log('fight',await hud())
+ await hold('e',2);await batter();console.log('fight',await hud())
  assert.equal((await hud())[2],0)
  await hold('d',128);await hold('e',3)
  console.log('end',touch,await hud(),errs)
  assert.equal((await hud())[4],touch?'人龙俱安':'钉落船搁')
  assert.deepEqual(errs,[])
  if(!touch){
- await click('#go');await tick(2);await hold('d',58);await hold('e',2);await hold('j',229)
+ await click('#go');await tick(2);await hold('d',58);await hold('e',2);await batter()
  assert.equal((await hud())[2],0)
  await hold('d',128);await tick(236)
  assert.equal((await hud())[2],100)

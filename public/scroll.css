@@ -55,7 +55,7 @@ nav a[aria-current]{color:var(--gold);box-shadow:inset 0 -2px var(--gold)}
 summary{cursor:pointer;list-style:none;border-block:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;font-size:clamp(21px,2vw,28px);padding:12px 0}
 summary::-webkit-details-marker{display:none}
 summary span,details[open] summary:after{font-size:15px;color:var(--red)}
-summary span:after{content:' ＋'}details[open] summary span{display:none}details[open] summary:after{content:'收起结局 －'}
+summary span:after{content:' ＋'}details[open] summary span{display:none}details[open] summary:after{content:'收起 －'}
 .picker{display:flex;align-items:center;margin:0 -2% 22px;gap:6px}
 .picker>button{font:32px Georgia,serif;color:var(--gold);padding-bottom:6px;min-width:38px;min-height:56px}
 .people{position:relative;display:flex;min-width:0;flex:1;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#cfb47955 transparent;padding:6px 5px 10px}
@@ -87,3 +87,43 @@ summary span:after{content:' ＋'}details[open] summary span{display:none}detail
 }
 @media(max-height:500px) and (orientation:landscape){dialog[open]{grid-template-rows:44px minmax(0,1fr) 44px}}
 .act button,.ages button[data-art]{display:block;width:100%}
+
+[hidden]{display:none!important}
+.bench{border-top:1px solid #baa07d70;margin-top:38px;padding-top:36px;display:grid;grid-template-columns:1.2fr 1fr;gap:6%;align-items:center}
+.bench h3{font-size:clamp(28px,3vw,44px);margin:10px 0 20px}
+.bench fieldset{padding:0;border:0;margin:0 0 16px;min-width:0}
+.bench legend{font-size:14px;color:var(--gold);padding:0;letter-spacing:.15em}
+.bench button,#endChoices button{border:1px solid #d1bf936e;line-height:1.5;min-height:44px;padding:7px 24px;margin:4px 10px 4px 0}
+.bench button[aria-pressed=true]{background:#ecd4aa;color:#20352e}
+.bench fieldset p{font-size:15px;opacity:.9;margin-top:5px}
+.bench aside{padding:clamp(22px,4vw,60px);border:1px solid #e8ca9180;outline:1px solid #e8ca9140;outline-offset:-8px;background:linear-gradient(25deg,#122521fa,#17271fcb),url(art/22s.webp) center 35%/cover}
+.bench aside h3{color:var(--gold);letter-spacing:.2em}
+#take{display:inline-flex;align-items:center;justify-content:center;margin-top:24px;padding:7px 22px}
+.shelf{display:grid;grid-template-columns:260px minmax(0,1fr);gap:5%;border-top:1px solid var(--rule);padding-top:28px}
+.contents .act{display:block;border:0;padding:0 0 20px}
+.contents .act h3{font-size:17px;color:var(--red);margin:0 0 6px;letter-spacing:.12em}
+.contents .act button{cursor:pointer;margin:0;padding:7px 12px;text-align:left;font-size:15px;border-left:2px solid #ded3bf}
+.contents .act button[aria-pressed=true],.contents .act button:hover{background:#ece4d4;border-color:var(--red)}
+#storypage,#fates{scroll-margin-top:14px}
+.pager{display:flex;justify-content:space-between;gap:6px;align-items:center;margin-bottom:12px}
+.pager button{min-height:44px;min-width:42px;white-space:nowrap;color:var(--red)}
+.pager button:disabled{opacity:.25}
+#routepick{min-width:0;max-width:65%;background:transparent;font:inherit;color:var(--ink);border:0;min-height:44px;text-align:center;cursor:pointer}
+#storypic{width:100%;cursor:zoom-in}
+#storypic img{width:100%;height:clamp(160px,22vw,330px);object-fit:cover;object-position:center 38%}
+.leaf{padding:18px 0}.leaf small{color:var(--red)}#number{float:right;letter-spacing:.06em}
+.leaf h3{font-size:clamp(28px,3vw,40px);margin:6px 0 16px}
+.leaf p,.ways p{max-width:none}.leaf p+p{margin-top:.75em}
+.ways{border-left:2px solid var(--red);padding:8px 18px;background:#eee7d7;font-size:16px}.ways strong,.ways a{color:var(--red);font-weight:500;letter-spacing:.12em}.ways a{display:inline-block;padding:8px 0}
+#fates{margin-top:36px}#endChoices{margin:20px 0 4px}#endChoices button{border-color:var(--rule)}
+#endChoices [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+@media(max-width:900px){.shelf,.bench{display:block}.contents{display:none}.shelf{padding-top:8px}.bench aside{margin-top:22px}.bench button,#endChoices button{padding:7px 14px}.pager{font-size:15px}.leaf small{letter-spacing:.09em}}
+
+#turnpage{display:block;padding:14px 0;margin:8px 0 0 auto;color:var(--red);border-bottom:1px solid var(--rule);font-size:16px}
+@media(min-width:901px){.contents{align-self:start;position:sticky;top:76px;max-height:calc(100svh - 98px);overflow:auto;scrollbar-width:thin}}
+
+:is(#training,#paths){margin-top:36px}:is(#training,#paths) summary{border-color:#baa07d70}
+:is(#training,#paths) summary span,:is(#training,#paths)[open] summary:after{color:var(--gold)}
+:is(#training,#paths) .lore{margin-top:24px}
+
+@media(max-width:420px){#paths summary{font-size:18px}#paths summary span{font-size:13px}}
