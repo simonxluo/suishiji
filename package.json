@@ -1,7 +1,7 @@
 {
   "name": "suishiji",
   "private": true,
-  "description": "岁时纪 · 云泽记岁录与石梁渡",
+  "description": "岁时纪 · 游戏美术设定集",
   "engines": {"node": ">=22"},
   "scripts": {
     "start": "python3 -m http.server 8016 --bind 127.0.0.1 --directory public",
@@ -12,7 +12,7 @@
     "archive": "node archive/源码/build.mjs && node archive/源码/atlas.mjs",
     "test:archive": "npm run archive && node tools/test.mjs archive",
     "test:entry": "node tests/entry.mjs",
-    "test:live": "node -e \"require('node:fs').mkdirSync('test-results',{recursive:true})\" && node tests/live.mjs && node tests/online.mjs && node tests/reels.mjs",
+    "test:live": "node -e \"require('node:fs').mkdirSync('test-results',{recursive:true})\" && node tests/live.mjs && node tests/gallery.mjs https://simonxluo.github.io/suishiji/",
     "offline": "npm run check && python3 tools/offline.py"
   },
   "devDependencies": {"marked":"18.4.4","playwright-core":"1.66.1"}

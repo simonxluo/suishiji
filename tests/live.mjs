@@ -1,4 +1,3 @@
-import {chromium} from 'playwright-core'
 import fs from 'node:fs'
 import {execFile} from 'node:child_process'
 import {promisify} from 'node:util'
@@ -19,13 +18,3 @@ await Promise.all(Array.from({length:5},async()=>{
 }))
 console.log('HTTP checked',entries.length,failed)
 assert.deepEqual(failed,[])
-const b=await chromium.launch({channel:'chrome'})
-try{
-const p=await b.newPage({viewport:{width:390,height:844}})
-await p.goto(base+'#lantern',{waitUntil:'networkidle'})
-console.log(await p.evaluate(()=>[document.querySelector('.bio h3').textContent,document.querySelector('.actor').getBoundingClientRect().top,document.querySelector('h1').innerText]))
-assert.equal(await p.locator('.bio h3').textContent(),'白霜')
-await p.getByRole('button',{name:'渡口初见 ↗',exact:true}).click()
-await p.locator('.stage img').evaluate(im=>im.decode())
-console.log('11 opened',await p.locator('.stage img').getAttribute('src'))
-}finally{await b.close()}

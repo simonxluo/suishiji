@@ -12,7 +12,7 @@ async function run(name,...args){
 if(process.argv[2]==='archive'){
  for(const name of ['guyu','testAtlas','checkDebt'])await run(name)
 }else{
- for(const name of ['site','verify-bios','check','snap','chapters','trade'])await run(name)
+ await run('gallery')
  const socket=createServer().listen(0,'127.0.0.1')
  await once(socket,'listening')
  const port=socket.address().port
@@ -25,6 +25,6 @@ if(process.argv[2]==='archive'){
    if(await fetch(base,{method:'HEAD'}).then(r=>r.ok).catch(()=>false))break
    await sleep(80)
   }
-  await run('mobile',base)
+  await run('gallery',base)
  }finally{server.kill()}
 }

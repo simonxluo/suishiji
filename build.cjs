@@ -5,7 +5,7 @@ const seen=new Set()
 const stage=fs.mkdtempSync('.checked-')
 try{
  for(const line of inputs){
-  const hit=line.match(/^([0-9a-f]{64})  ((?:[a-z0-9-]+\.html|river\.mp3|(?:bridge|scroll)\.(?:css|js)|art\/[0-9]{2}s?\.webp|portrait\/[a-z-]+\.webp|motion\/[a-z]+\.mp4))$/)
+  const hit=line.match(/^([0-9a-f]{64})  ((?:[a-z0-9-]+\.html|river\.mp3|type\/(?:OFL\.txt|title\.woff2)|gallery\.(?:css|js)|art\/[0-9]{2}s?\.webp|portrait\/[a-z-]+\.webp|motion\/[a-z]+\.mp4))$/)
   if(!hit||seen.has(hit[2]))throw Error('bad manifest')
   const [,sha,name]=hit,input='public/'+name
   if(fs.realpathSync(input)!==path.resolve(input)||!fs.statSync(input).isFile())throw Error('invalid source')
@@ -16,7 +16,7 @@ try{
   fs.writeFileSync(stage+'/'+name,data,{mode:0o644})
   seen.add(name)
  }
- for(const [pattern,count] of [[/^motion\//,16],[/^portrait\//,31],[/^art\//,67],[/^river\.mp3$/,1],[/^index\.html$/,1],[/^scroll\./,2],[/^bridge\./,2]])if([...seen].filter(x=>pattern.test(x)).length!==count)throw Error('incomplete release')
+ for(const [pattern,count] of [[/^motion\//,16],[/^portrait\//,31],[/^art\//,67],[/^river\.mp3$/,1],[/^index\.html$/,1],[/^gallery\./,2],[/^type\//,2]])if([...seen].filter(x=>pattern.test(x)).length!==count)throw Error('incomplete release')
  fs.chmodSync(stage,0o755)
  if(process.argv.includes('--check'))console.log('checked',seen.size)
  else if(!fs.existsSync('dist'))fs.renameSync(stage,'dist')
