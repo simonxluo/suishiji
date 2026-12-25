@@ -51,6 +51,7 @@ for(const width of [320,390,1280]){
  assert.equal(await p.inputValue('#method'),'thread')
  await p.selectOption('#method','rush')
  await p.click('#back')
+ await p.waitForSelector('#workshop [data-method][aria-pressed=true]')
  assert.equal(await p.innerText('#styleName'),'守闸 · 短打')
  assert.deepEqual(errors,[])
  console.log(width,names.size,styles.size,endings.size,'verified')
