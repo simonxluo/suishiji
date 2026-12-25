@@ -1,8 +1,8 @@
 # 岁时纪
 
-水碓舂了两下。第三下，睡在梁上的龙替它敲了。
+刘时砚活了十九年，没听过一声春雷。
 
-[云泽记岁录](https://simonxluo.github.io/suishiji/) · [试玩石梁渡](https://simonxluo.github.io/suishiji/bridge.html) · [下载离线版](https://github.com/simonxluo/suishiji/releases/tag/initial)
+[云泽记岁录](https://simonxluo.github.io/suishiji/) · [试玩石梁渡](https://simonxluo.github.io/suishiji/bridge.html) · [下载离线版](https://github.com/simonxluo/suishiji/releases/latest)
 
 ![秋分，刘时砚和韩铁衣在石梁渡交锋](docs/站点预览/石梁渡·交锋.jpg)
 
